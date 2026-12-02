@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research and innovation analytics · Farzad Vaziri</title>
+<meta name="description" content="Research and innovation analytics: 5 interactive dashboards on where UK public research money goes, where UK research is strong, what it produces beyond papers, finding similar grants, and portfolio trade-offs.">
+<meta name="color-scheme" content="light dark">
+<style>@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/zilla-slab-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/zilla-slab-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/karla-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/karla-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/karla-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/karla-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/courier-prime-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/courier-prime-latin-700-normal.woff2) format('woff2')}
+:root{--paper:#fbf6ea;--grid:#dfe6ee;--ink:#22303f;--blue:#1d3c6e;--muted:#5d6672;--red:#c8553d;--amber:#ffd36a;--card:#fffdf8;--line:#d9d2c2;--sticky:#fff1a8;--btnt:#fffdf8}
+@media (prefers-color-scheme:dark){:root{--paper:#14181f;--grid:#1f2631;--ink:#e6e9ee;--blue:#9cc0ff;--muted:#a3adba;--red:#f0876f;--amber:#7a6216;--card:#1a1f28;--line:#323b48;--sticky:#3a3520;--btnt:#14181f}img{filter:brightness(.92)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 1.06rem/1.6 'Karla',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+ background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+mark{background:linear-gradient(transparent 50%,var(--amber) 50%);color:inherit;padding:0 .12em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;position:relative}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--card);padding:6px 10px;z-index:9}
+h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:700;color:var(--blue);margin:0;letter-spacing:-.005em}
+.tw{font-family:'Courier Prime',ui-monospace,monospace;font-size:.86rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0;display:flex;gap:12px;flex-wrap:wrap}
+.tw .live{color:#2f8a57}.tw .live::before{content:"● "}
+/* margin line */
+body::before{content:"";position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 610px));width:2px;background:var(--red);opacity:.45;pointer-events:none}
+/* header */
+.top{padding:22px 0 0}
+.top .wrap>.tw{justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.hero{padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:48px;align-items:start}
+.hero .tw{margin-bottom:12px}
+h1{font-size:clamp(2.4rem,5.4vw,4.1rem);line-height:1.02}
+h1 span{background:linear-gradient(transparent 62%,var(--amber) 62%)}
+.lede{font-size:1.2rem;margin:20px 0 0;max-width:36em}
+.index{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 10px 24px rgba(30,40,60,.08);padding:18px 22px 14px;position:relative;
+ background-image:linear-gradient(transparent 31px,var(--grid) 32px);background-size:100% 32px;background-position:0 46px}
+.index::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
+.index h2{font-size:1.35rem;margin-bottom:8px}
+.index ol{list-style:none;margin:0;padding:0}
+.index li a{display:flex;gap:12px;align-items:baseline;text-decoration:none;line-height:32px;font-weight:600}
+.index li a:hover{color:var(--red)}
+.ix{font:400 .82rem 'Courier Prime',monospace;color:var(--muted);min-width:76px}
+.ixsec a{font:700 .82rem 'Courier Prime',monospace!important;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}
+/* featured */
+.feat{padding:20px 0 56px}
+.feat-h{margin-bottom:22px}
+.feat-h h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.05;margin-top:8px}
+.feat-h h2 a,.card h3 a,.log h3 a{text-decoration:none}.feat-h h2 a:hover,.card h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+.feat-h .lead{font-size:1.15rem;max-width:44em;margin:10px 0 0}
+.meta{font:400 .9rem 'Courier Prime',monospace;color:var(--muted);margin:6px 0 12px}
+.feat-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:40px;align-items:start}
+.photo{margin:0;background:#fff;padding:12px 12px 14px;border:1px solid var(--line);box-shadow:0 12px 28px rgba(30,40,60,.14);transform:rotate(-.6deg);position:relative}
+.photo::after,.taped::after{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:rgba(255,226,140,.75);transform:rotate(2deg)}
+@media (prefers-color-scheme:dark){.photo{background:#20262f}}
+.photo figcaption,.snap figcaption,.taped figcaption{font:400 .86rem/1.45 'Courier Prime',monospace;color:var(--muted);margin-top:10px}
+.photo figcaption b,.taped figcaption b{color:var(--ink)}
+.src{display:block}
+.sticky{background:var(--sticky);padding:20px 22px 18px;box-shadow:0 10px 22px rgba(60,50,10,.15);transform:rotate(.8deg)}
+.sticky h3{font-size:1.3rem;color:var(--ink)}
+.sticky ol{margin:8px 0 0;padding-left:1.2em}.sticky li{margin:0 0 10px}
+.links{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0 0}
+.btn{display:inline-block;background:var(--blue);color:var(--btnt);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:3px;box-shadow:2px 2px 0 var(--red)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--red)}
+.more{font-weight:600;text-underline-offset:3px;text-decoration-color:var(--red)}
+.snaps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.snap{margin:0;background:var(--card);padding:8px;border:1px solid var(--line);box-shadow:0 6px 14px rgba(30,40,60,.08)}
+.snap:nth-child(2){transform:rotate(.6deg)}.snap:nth-child(3){transform:rotate(-.5deg)}
+/* sections */
+.sec{padding:40px 0}
+.sec-h{border-top:2px solid var(--blue);padding-top:14px;margin-bottom:24px;max-width:48em}
+.sec-h .tw{color:var(--red);font-weight:700}
+.sec-h h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-top:4px}
+.sec-h p:last-child{color:var(--muted);margin:6px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 20px 22px;position:relative;box-shadow:0 8px 18px rgba(30,40,60,.07)}
+.card::before{content:"";position:absolute;top:44px;left:0;right:0;height:2px;background:var(--red);opacity:.6}
+.card>.tw{margin-bottom:22px}
+.pic{margin:0 0 14px}.pic img{border:1px solid var(--line)}
+.card h3{font-size:1.55rem;line-height:1.15}
+.card>p{margin:0 0 10px}
+.ob{border-left:4px solid var(--amber);background:rgba(255,211,106,.16);padding:8px 12px;margin-top:12px!important}
+.ob span{display:block;font:700 .78rem 'Courier Prime',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+/* method log */
+.logs{padding:50px 0 30px}
+.logs>.wrap>header{margin-bottom:26px}
+.logs>.wrap>header h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-top:4px}
+.logs>.wrap>header p:last-child{color:var(--muted);max-width:44em}
+.log{background:var(--card);border:1px solid var(--line);padding:28px 32px 26px;margin-bottom:30px;box-shadow:0 8px 18px rgba(30,40,60,.06)}
+.log header{border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:18px}
+.log h3{font-size:1.75rem;margin-top:4px}
+.taped{margin:6px auto 22px;max-width:820px;position:relative;background:#fff;padding:10px;border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.taped{background:#20262f}}
+.rows .row{display:grid;grid-template-columns:170px 1fr;gap:20px;border-top:1px dashed var(--line);padding:12px 0}
+.rows h4{margin:3px 0 0;font:700 .82rem 'Courier Prime',monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--red)}
+.rows p,.rows ul{margin:0}.rows ul{padding-left:1.1em}.rows li{margin-bottom:5px}
+/* footer */
+footer{border-top:2px solid var(--blue);padding:30px 0 44px;font-size:.95rem;color:var(--muted);background:var(--paper)}
+footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:36px}
+footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (max-width:980px){.hero .wrap,.feat-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.snaps{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr;gap:8px}}
+@media (max-width:640px){.wrap{padding:0 18px}body::before{display:none}.hero{padding:26px 0 36px}.lede{font-size:1.08rem}
+ .snaps{grid-template-columns:1fr}.photo,.sticky,.snap{transform:none!important}.log{padding:20px 16px}.rows .row{grid-template-columns:1fr;gap:4px}
+ .top .wrap>.tw span:last-child{display:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><p class="tw"><span>Research notebook · Farzad Vaziri</span><span>5 live dashboards · open data</span></p></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="tw">Collection</p>
+    <h1><span>Research and innovation</span> analytics</h1>
+    <p class="lede">Where UK public research money goes, what it buys, and how funding decisions could be made with better evidence. Five dashboards built on open data about grants, papers, patents and outcomes, each with its method written up below.</p>
+  </div>
+  <nav class="index" aria-labelledby="ix-h"><h2 id="ix-h">Index</h2><ol><li><a href="#featured"><span class="ix">Entry 01</span>UKRI Funding Atlas</a></li><li class="ixsec"><a href="#sec-1">§1 Where the strengths are</a></li><li><a href="#d-radar"><span class="ix">Entry 02</span>Emerging Strengths Radar</a></li><li><a href="#d-impact"><span class="ix">Entry 03</span>Beyond Papers</a></li><li class="ixsec"><a href="#sec-2">§2 Funding decisions</a></li><li><a href="#d-matchmaker"><span class="ix">Entry 04</span>Grant Matchmaker</a></li><li><a href="#d-tradeoffs"><span class="ix">Entry 05</span>Portfolio Trade-off Lab</a></li></ol></nav>
+</div></section>
+
+<section class="feat" id="featured" aria-labelledby="f-h"><div class="wrap">
+  <header class="feat-h"><p class="tw"><span>Entry 01</span><span class="live">Live</span><span>Featured</span></p><h2 id="f-h"><a href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener">UKRI Funding Atlas</a></h2><p class="lead">Where does UK public research money go, and how hard is it to win? Explore funding by council, region and type of organisation, how concentrated it is, and award rates over time.</p><p class="meta">Gateway to Research and UKRI investment tables · grants starting 2006–2025</p></header>
+  <div class="feat-grid">
+    <figure class="photo"><a href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ukri-main.jpg" width="1400" height="796" alt="Stacked area chart of the value of grants starting in each financial year since 2010, by lead funder, in nominal pounds"></a><figcaption><b>Fig.</b> Money over time: the value of grants starting each financial year, by lead funder (nominal £). <span class="src">Source: UKRI Gateway to Research.</span></figcaption></figure>
+    <div>
+      <div class="sticky"><h3>Observations</h3><ol><li>London receives <mark>£81 per head</mark> a year, 3.4 times Northern Ireland; London, the South East and the East of England together take 49% of the UK-regional total.</li><li>UKRI-wide, <mark>44% of applications</mark> were funded in 2015-16 and <mark>19%</mark> in 2025-26, as applications assessed rose from 14,872 to 19,082.</li><li>The ten largest lead organisations hold <mark>32%</mark> of the money in the default view (Gini 0.96 across all organisations).</li></ol></div>
+      <p class="links"><a class="btn" href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-atlas">Method log ↓</a></p>
+    </div>
+  </div>
+  <div class="snaps"><figure class="snap"><a href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ukri-kpi.jpg" width="800" height="600" loading="lazy" alt="Council, year, value and organisation-type filters above five headline figures: awarded value, projects, lead organisations, award rate and top-10 share"></a><figcaption>Filters and headline figures</figcaption></figure><figure class="snap"><a href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ukri-conc.jpg" width="800" height="600" loading="lazy" alt="Lorenz curve of funding across lead organisations beside Gini and top-10 share over time"></a><figcaption>How concentrated is it?</figcaption></figure><figure class="snap"><a href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ukri-rates.jpg" width="800" height="600" loading="lazy" alt="Award rates by council and year from UKRI's published tables, with a UKRI-wide line"></a><figcaption>How hard is it to win?</figcaption></figure></div>
+</div></section>
+
+<section class="sec" id="sec-1" aria-labelledby="sec-1-h"><div class="wrap">
+  <header class="sec-h"><p class="tw">§1</p><h2 id="sec-1-h">Where the strengths are</h2><p>What UK research is good at, where it is growing, and what it produces beyond papers.</p></header>
+  <div class="cards">
+      <article class="card" id="d-radar">
+        <p class="tw"><span>Entry 02</span><span class="live">Live</span><span>Bibliometrics</span></p>
+        <figure class="pic"><a href="https://emerging-strengths-radar.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/esr-card.jpg" width="1000" height="625" loading="lazy" alt="Bubble chart of research subfields by UK specialisation (revealed comparative advantage) against the share of UK papers that are highly cited"></a></figure>
+        <h3><a href="https://emerging-strengths-radar.streamlit.app" target="_blank" rel="noopener">Emerging Strengths Radar</a></h3>
+        <p class="meta">OpenAlex and Gateway to Research · 250 subfields · UK and 12 peer countries · 2015–2024</p>
+        <p>Where is UK research strong, which fields are emerging, and how does it compare with its peers? Benchmark 250 fields against 12 countries and see whether public funding follows strength.</p>
+        <p class="ob"><span>Observation</span><mark>92 subfields</mark> have a UK specialisation index above 1.2 and 27 of them are rising. UKRI funding tracks UK output closely (ρ = 0.79, 95% interval 0.72–0.84).</p>
+        <p class="links"><a class="btn" href="https://emerging-strengths-radar.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-radar">Method log ↓</a></p>
+      </article>
+      <article class="card" id="d-impact">
+        <p class="tw"><span>Entry 03</span><span class="live">Live</span><span>Survival analysis</span></p>
+        <figure class="pic"><a href="https://beyond-papers.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/bp-card.jpg" width="1000" height="625" loading="lazy" alt="Stacked bar chart of recorded outcomes per £1 million of funding by research council: further funding, policy influence, intellectual property, spin-outs and US patent citations"></a></figure>
+        <h3><a href="https://beyond-papers.streamlit.app" target="_blank" rel="noopener">Beyond Papers</a></h3>
+        <p class="meta">Gateway to Research, OpenAlex and Reliance on Science · grants starting 2006–2022</p>
+        <p>What does public research produce beyond papers? Follow grants to patents, spin-outs and policy influence, see how long impact takes, and where it goes unrecorded.</p>
+        <p class="ob"><span>Observation</span><mark>13.2%</mark> of grants are linked to a US patent citation, typically <mark>7 years</mark> after the grant starts. 69% of closed grants record any outcome at all, and the gaps follow grant type as much as impact.</p>
+        <p class="links"><a class="btn" href="https://beyond-papers.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-impact">Method log ↓</a></p>
+      </article></div>
+</div></section>
+<section class="sec" id="sec-2" aria-labelledby="sec-2-h"><div class="wrap">
+  <header class="sec-h"><p class="tw">§2</p><h2 id="sec-2-h">Funding decisions</h2><p>Tools for the people who fund research: finding related work, and weighing one goal against another.</p></header>
+  <div class="cards">
+      <article class="card" id="d-matchmaker">
+        <p class="tw"><span>Entry 04</span><span class="live">Live</span><span>NLP · retrieval</span></p>
+        <figure class="pic"><a href="https://grant-matchmaker.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/gm-card.jpg" width="1000" height="625" loading="lazy" alt="Search box with an invented research idea about heat pumps in social housing, three example buttons, filters, and four headline figures for the closest grants"></a></figure>
+        <h3><a href="https://grant-matchmaker.streamlit.app" target="_blank" rel="noopener">Grant Matchmaker</a></h3>
+        <p class="meta">Gateway to Research · 42,301 grants starting 2022–2026 · semantic search</p>
+        <p>Describe a research idea and find the most similar UK public grants: who funded them, how big they were, and who works in the field.</p>
+        <p class="ob"><span>Observation</span>On a fair test (a grant's first abstract sentence as the query), dense search puts the right grant in its top ten <mark>92%</mark> of the time; keyword search manages <mark>36%</mark>.</p>
+        <p class="links"><a class="btn" href="https://grant-matchmaker.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-matchmaker">Method log ↓</a></p>
+      </article>
+      <article class="card" id="d-tradeoffs">
+        <p class="tw"><span>Entry 05</span><span class="live">Live</span><span>Optimisation · Bayesian</span></p>
+        <figure class="pic"><a href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/ptl-card.jpg" width="1000" height="625" loading="lazy" alt="Frontier chart of research excellence against regional spread, with an 80% band, the historical mix and the chosen allocation marked"></a></figure>
+        <h3><a href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener">Portfolio Trade-off Lab</a></h3>
+        <p class="meta">Gateway to Research and OpenAlex · 38,358 completed grants, 2008–2018 · illustrative decision tool</p>
+        <p>What does a research funder give up to gain more of something else? Set priorities for excellence, commercialisation, policy influence and regional spread, and see the trade-offs and their uncertainty.</p>
+        <p class="ob"><span>Observation</span>At default priorities a re-optimised £1bn mix yields <mark>+14.7%</mark> top-10% papers and +18.7% policy influence against the historical mix; raising regional spread by 3 points costs about 535 top-10% papers.</p>
+        <p class="links"><a class="btn" href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-tradeoffs">Method log ↓</a></p>
+      </article></div>
+</div></section>
+<section class="logs" id="logs" aria-labelledby="logs-h"><div class="wrap">
+  <header><p class="tw">Methods</p><h2 id="logs-h">Method log</h2><p>For each dashboard: the question, the data, the method, the main results, what you can explore, and the caveats.</p></header>
+  
+  <article class="log" id="n-atlas">
+    <header><p class="tw">Entry 01 · method log</p><h3>UKRI Funding Atlas</h3><p class="meta">Gateway to Research and UKRI investment tables · grants starting 2006–2025</p></header>
+    <figure class="taped"><img src="assets/previews/ukri-fig.jpg" width="1200" height="633" loading="lazy" alt="Choropleth of the UK by ITL1 region showing funding per head, beside a scatter of funding per head against GVA per head with London highlighted"><figcaption><b>Fig. 1.</b> Where it goes: annual funding per head by lead organisation's region, and its relation to regional output. <span class="src">Source: UKRI Gateway to Research; ONS regional accounts.</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>Where does UK public research and innovation money go, how concentrated is it among organisations and regions, and how hard is it to win?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research (snapshot 1 December 2026): 158,710 projects, of which 157,535 starting 2006–2025 are kept, worth £63.1bn. UKRI's published investment tables for award rates (to March 2026), and ONS regional gross value added for population and GVA per head.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Value is each grant's offer by the financial year it starts, in nominal pounds or real 2025-26 pounds; grants are de-duplicated by full grant reference.</li><li>Lead organisations matched by normalised name and fuzzy matching within postcode area (18,502 records merged into 17,781 organisations); organisation type is a name-based rule.</li><li>Funding per head by ITL1 region against GVA per head; a Lorenz curve, Gini, HHI and top-10 share for concentration; award rates by council and year.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>In the default view, £56.2bn went to 140,780 projects led by 17,219 organisations. Grants starting in 2022-23 peaked at £6.5bn, with Innovate UK the largest funder (22% of value). London receives £81 per head a year, 3.4 times the lowest region, and a further £7.6bn goes to lead organisations with no UK region. The top ten organisations hold 32% (Gini 0.96, HHI 151). UKRI-wide award rates fell from 44% in 2015-16 to 19% in 2025-26.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Councils, financial years, nominal or real values and organisation type, across four panels: money over time, where it goes (map and GVA scatter), concentration, and award rates by number or value of applications.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Gateway to Research totals by start year do not reconcile with UKRI's decision-year award values (about 60–110% in aggregate), mostly because of timing and scope.</li><li>Recent years are still filling in as grants are added. Innovate UK's 2015-16 and 2016-17 award rates are hidden because only funded applications were recorded.</li><li>Organisation type comes from a name-based rule, not a register.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://ukri-funding-atlas.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
+  <article class="log" id="n-radar">
+    <header><p class="tw">Entry 02 · method log</p><h3>Emerging Strengths Radar</h3><p class="meta">OpenAlex and Gateway to Research · 250 subfields · UK and 12 peer countries · 2015–2024</p></header>
+    <figure class="taped"><img src="assets/previews/esr-fig.jpg" width="1200" height="716" loading="lazy" alt="Log–log scatter of each subfield's share of UKRI funding against its share of UK output, with a diagonal for funding in proportion to output"><figcaption><b>Fig. 2.</b> Does funding follow strength? Each subfield's share of UKRI funding against its share of UK output. <span class="src">Source: OpenAlex (CC0); UKRI Gateway to Research.</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>Where is UK research strong, which fields are emerging, how does the UK compare with peer countries, and does public funding follow strength?</p></div></div><div class="row"><h4>Data</h4><div><p>OpenAlex (CC0) publication counts and highly cited papers by subfield for the UK and 12 peer countries, 2015–2025 (2025 provisional). UKRI Gateway to Research grants, linked to papers through OpenAlex funding data: 608,536 UKRI-funded UK papers, 72.7% matched to a grant, allocating about £37.5bn of £63.8bn.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Revealed comparative advantage (RCA) of the UK in each subfield; growth over 2015–2024; rules that classify subfields as established, rising, declining or emerging.</li><li>An excellence index: the UK's top-10% rate relative to the pooled peer rate, with bootstrap intervals.</li><li>Funding against output: rank correlation (Spearman, bootstrapped) between each subfield's share of UKRI funding and its share of UK output; burst detection on topics inside the UK's largest subfields.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>The UK produced 3.35% of world output in 2024 on OpenAlex. 92 subfields have UK RCA above 1.2, and 27 are rising strengths. Funding follows output closely (ρ = 0.79, 95% interval 0.72–0.84) and highly cited output a little less (ρ = 0.71).</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Period, peer countries and subfields; a strength map, the emerging-strengths radar, a peer benchmark, a heatmap of UK specialisation over time, funding against strength with the most over- and under-funded fields, and a topic drill-down.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>OpenAlex's world total is about 30% larger than Scopus, so the UK share (3.8% in 2022) is lower than the government's Scopus-based 6.0%; shares compare within OpenAlex only.</li><li>2025 is provisional. The topic drill-down covers the UK's 60 largest subfields.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://emerging-strengths-radar.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
+  <article class="log" id="n-impact">
+    <header><p class="tw">Entry 03 · method log</p><h3>Beyond Papers</h3><p class="meta">Gateway to Research, OpenAlex and Reliance on Science · grants starting 2006–2022</p></header>
+    <figure class="taped"><img src="assets/previews/bp-fig.jpg" width="1200" height="813" loading="lazy" alt="Kaplan–Meier step curve of the share of grants with a first US patent citation by years since the grant started"><figcaption><b>Fig. 3.</b> How long does impact take? Share of grants with a first US patent citation, by years since the grant started. <span class="src">Source: Gateway to Research; OpenAlex; Reliance on Science (CC BY-NC 4.0).</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>What does UK public research produce besides publications, how long does each kind of impact take, and how much of it goes unrecorded?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research projects and their reported outcomes (spin-outs, intellectual property, policy influences, further funding). OpenAlex (CC0) papers linked to grants through funding data. Reliance on Science (Marx and Fuegi; CC BY-NC 4.0) citations from US patents to those papers, at confidence 8 or above. Innovate UK is excluded: no outcomes are recorded for it.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Grant → paper → US patent linkage, de-duplicated so one patent citing several papers of a grant counts once.</li><li>Outcomes per £1 million by council; Kaplan–Meier curves of time to first patent citation, intellectual property and spin-out, censored at the end of 2025.</li><li>Cox models with council, category, size, duration, partner and start-cohort terms, with a Schoenfeld check; a logistic model of whether any outcome is recorded at all.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>In the default selection of 88,385 grants, 13.2% are linked to a US patent citation (26.1% of the 44,780 grants with a linked paper), with a median of 7 years to the first citation. Researchers reported 1,807 spin-outs across 1,455 grants and 38,869 policy influences across 8,702 grants. Behind the patent path: 1,015,543 linked papers, 40,231 of them cited by US patents. Of 73,893 closed grants, 69% have any outcome recorded, and grants with a project partner have far higher odds of a recorded outcome (odds ratio 22).</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Council, start years, outcome types and grant size; the impact mix per £1 million; time-to-impact curves by council, category or size; hazard ratios; the path from grants to patents; where impact goes unrecorded; and the grants with the most patent citations.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Outcomes are self-reported and councils report very differently; missing is not the same as no impact.</li><li>Policy influences carry no date, so they are modelled as ‘ever reported’. Patent years are estimated from patent numbers.</li><li>Proportional hazards fail for most terms, so hazard ratios are averages over follow-up. Associations, not causes.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://beyond-papers.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
+  <article class="log" id="n-matchmaker">
+    <header><p class="tw">Entry 04 · method log</p><h3>Grant Matchmaker</h3><p class="meta">Gateway to Research · 42,301 grants starting 2022–2026 · semantic search</p></header>
+    <figure class="taped"><img src="assets/previews/gm-fig.jpg" width="1200" height="661" loading="lazy" alt="Grouped bar charts of recall at 10 and mean reciprocal rank for BM25, dense, compressed dense and hybrid search, for title queries and first-sentence queries"><figcaption><b>Fig. 4.</b> How well does the search work? Recall@10 and MRR on 2,000 held-out grants, for title and first-sentence queries. <span class="src">Source: Gateway to Research; dashboard evaluation.</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>Given a short description of a research idea, which past UK public grants are closest to it, who funded them, how large were they, and who works in the field?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research projects, funds and organisations: an index of 42,301 grants starting 2022–2026 with an abstract of at least 30 words. Award rates from UKRI's published tables. Embeddings from the open BAAI bge-small-en-v1.5 model.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Each grant's title and the start of its abstract embedded once, compressed with PCA to 256 dimensions and 8-bit integers (a 10.8 MB index).</li><li>Dense similarity search by default, with an optional hybrid that adds a keyword (BM25) score.</li><li>An evaluation on 2,000 held-out grants (seed 42): recall within the top ten and mean reciprocal rank, for title queries and the fairer first-sentence queries.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>With first-sentence queries, dense search reaches recall@10 of 0.92 (MRR 0.86), against 0.36 for BM25 and 0.82 for the hybrid, so dense is the default. Title queries are easy for every method. The compressed index returns 73% of the same top ten as full-precision embeddings, and a query takes about 0.1–0.2 seconds.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Type an idea or pick an invented example; filter by start year and funder; choose the ranking; then see the closest 20 grants (linked to Gateway to Research), who funds this kind of work, value and duration against all grants, the trend by start year, the lead organisations and their collaboration network, and the evaluation.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>Only grants starting 2022–2026 are indexed. Studentships show no value, and values are not inflation-adjusted.</li><li>Similar is not the same as fundable: this is not funding advice. Text typed into the box is processed in the session only and never stored.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://grant-matchmaker.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
+  <article class="log" id="n-tradeoffs">
+    <header><p class="tw">Entry 05 · method log</p><h3>Portfolio Trade-off Lab</h3><p class="meta">Gateway to Research and OpenAlex · 38,358 completed grants, 2008–2018 · illustrative decision tool</p></header>
+    <figure class="taped"><img src="assets/previews/ptl-fig.jpg" width="1200" height="969" loading="lazy" alt="Controls for objective weights, budget and flexibility above five headline cards showing the change against the historical mix with 80% ranges"><figcaption><b>Fig. 5.</b> Set the priorities: objective weights, budget and flexibility, and the change against the historical mix with 80% ranges. <span class="src">Source: Gateway to Research; OpenAlex; dashboard model.</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>If a funder wants more of one thing (excellence, commercialisation, policy influence, regional spread or lower risk), what does it give up, and how sure can it be?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research: 38,358 completed research-council grants starting 2008–2018, worth £20.0bn, with their reported spin-outs, intellectual property and policy influences. OpenAlex (CC0) paper and top-10% paper counts per grant. Grouped into 44 funding cells by council, grant type and size. Innovate UK and studentships are excluded.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Each cell's outcome rates estimated with an empirical-Bayes gamma–Poisson model, pooled within council and corrected for overdispersion.</li><li>A linear programme reallocates the budget within a chosen flexibility around each cell's historical share, maximising weighted objectives.</li><li>Frontiers by the epsilon-constraint method with 80% bands from 200 posterior draws; robustness of each cell's choice; the price of a goal in top-10% papers.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>At default priorities and ±50% flexibility on a £1bn budget: +14.7% top-10% papers (18,844 against 16,425), +9.0% spin-outs and IP, +18.7% policy influence, +1.8% regional spread and +2.4% lower risk. Raising regional spread by 3 points costs about 535 top-10% papers; a 5-point rise is out of reach at that flexibility. On a held-out test (train 2008–15, test 2016–18), predicted cell rates rank-correlate with observed rates at 0.67 for top-10% papers, 0.74 for spin-outs and IP, and 0.89 for policy influence.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Weights for five objectives, budget, flexibility per cell, an optional minimum regional share and the frontier axes; then the frontier, the allocation by cell, robustness, raw against pooled rates, and the price of each goal.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>An illustrative decision tool built on recorded outcomes, not a recommendation.</li><li>Outcome reporting differs between councils, so some cross-council differences reflect reporting rather than impact.</li><li>About 16% of grants have no lead-organisation region and are left out of regional shares.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <div><h2>Farzad Vaziri</h2><p>Research and innovation analytics: 5 dashboards.</p></div>
+  <div>
+    <p><b>Data.</b> UKRI Gateway to Research and UKRI's published investment tables; ONS regional accounts (Open Government Licence v3.0); OpenAlex (CC0). Beyond Papers also uses Reliance on Science (Marx and Fuegi), licensed CC BY-NC 4.0, so that dashboard is for non-commercial use. Sources and licences are listed in each dashboard.</p>
+    <p><b>Please note.</b> Portfolio demo – not affiliated with UKRI. The dashboards run on a free hosting plan and can take up to 30 seconds to wake. They are not official statistics.</p>
+  </div>
+</div></footer>
+</body>
+</html>
