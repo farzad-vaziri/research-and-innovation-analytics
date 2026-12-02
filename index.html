@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research and innovation analytics · Farzad Vaziri</title>
-<meta name="description" content="Research and innovation analytics: 5 interactive dashboards on where UK public research money goes, where UK research is strong, what it produces beyond papers, finding similar grants, and portfolio trade-offs.">
+<meta name="description" content="Research and innovation analytics: 6 interactive dashboards on where UK public research money goes, where UK research is strong, what it produces beyond papers, finding similar grants, portfolio trade-offs, and how much of the portfolio is AI.">
 <meta name="color-scheme" content="light dark">
 <style>@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/zilla-slab-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Zilla Slab';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/zilla-slab-latin-700-normal.woff2) format('woff2')}
@@ -77,6 +77,10 @@ h1 span{background:linear-gradient(transparent 62%,var(--amber) 62%)}
 .sec-h h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-top:4px}
 .sec-h p:last-child{color:var(--muted);margin:6px 0 0}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cards>.card:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;column-gap:30px;align-content:start}
+.cards>.card:last-child:nth-child(odd)>.tw{grid-column:1/-1}
+.cards>.card:last-child:nth-child(odd)>.pic{grid-row:2/span 6}
+.cards>.card:last-child:nth-child(odd)>*:not(.tw):not(.pic){grid-column:2}
 .card{background:var(--card);border:1px solid var(--line);padding:18px 20px 22px;position:relative;box-shadow:0 8px 18px rgba(30,40,60,.07)}
 .card::before{content:"";position:absolute;top:44px;left:0;right:0;height:2px;background:var(--red);opacity:.6}
 .card>.tw{margin-bottom:22px}
@@ -103,7 +107,7 @@ footer{border-top:2px solid var(--blue);padding:30px 0 44px;font-size:.95rem;col
 footer .wrap{display:grid;grid-template-columns:1fr 2fr;gap:36px}
 footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (max-width:980px){.hero .wrap,.feat-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.snaps{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr;gap:8px}}
+@media (max-width:980px){.hero .wrap,.feat-grid{grid-template-columns:1fr;gap:30px}.cards{grid-template-columns:1fr}.cards>.card:last-child:nth-child(odd){display:block}.snaps{grid-template-columns:1fr 1fr}footer .wrap{grid-template-columns:1fr;gap:8px}}
 @media (max-width:640px){.wrap{padding:0 18px}body::before{display:none}.hero{padding:26px 0 36px}.lede{font-size:1.08rem}
  .snaps{grid-template-columns:1fr}.photo,.sticky,.snap{transform:none!important}.log{padding:20px 16px}.rows .row{grid-template-columns:1fr;gap:4px}
  .top .wrap>.tw span:last-child{display:none}}
@@ -111,15 +115,15 @@ footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><p class="tw"><span>Research notebook · Farzad Vaziri</span><span>5 live dashboards · open data</span></p></div></header>
+<header class="top"><div class="wrap"><p class="tw"><span>Research notebook · Farzad Vaziri</span><span>6 live dashboards · open data</span></p></div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
   <div>
     <p class="tw">Collection</p>
     <h1><span>Research and innovation</span> analytics</h1>
-    <p class="lede">Where UK public research money goes, what it buys, and how funding decisions could be made with better evidence. Five dashboards built on open data about grants, papers, patents and outcomes, each with its method written up below.</p>
+    <p class="lede">Where UK public research money goes, what it buys, and how funding decisions could be made with better evidence. Six dashboards built on open data about grants, papers, patents and outcomes, each with its method written up below.</p>
   </div>
-  <nav class="index" aria-labelledby="ix-h"><h2 id="ix-h">Index</h2><ol><li><a href="#featured"><span class="ix">Entry 01</span>UKRI Funding Atlas</a></li><li class="ixsec"><a href="#sec-1">§1 Where the strengths are</a></li><li><a href="#d-radar"><span class="ix">Entry 02</span>Emerging Strengths Radar</a></li><li><a href="#d-impact"><span class="ix">Entry 03</span>Beyond Papers</a></li><li class="ixsec"><a href="#sec-2">§2 Funding decisions</a></li><li><a href="#d-matchmaker"><span class="ix">Entry 04</span>Grant Matchmaker</a></li><li><a href="#d-tradeoffs"><span class="ix">Entry 05</span>Portfolio Trade-off Lab</a></li></ol></nav>
+  <nav class="index" aria-labelledby="ix-h"><h2 id="ix-h">Index</h2><ol><li><a href="#featured"><span class="ix">Entry 01</span>UKRI Funding Atlas</a></li><li class="ixsec"><a href="#sec-1">§1 Where the strengths are</a></li><li><a href="#d-radar"><span class="ix">Entry 02</span>Emerging Strengths Radar</a></li><li><a href="#d-impact"><span class="ix">Entry 03</span>Beyond Papers</a></li><li class="ixsec"><a href="#sec-2">§2 Funding decisions</a></li><li><a href="#d-matchmaker"><span class="ix">Entry 04</span>Grant Matchmaker</a></li><li><a href="#d-tradeoffs"><span class="ix">Entry 05</span>Portfolio Trade-off Lab</a></li><li><a href="#d-monitor"><span class="ix">Entry 06</span>AI Portfolio Monitor</a></li></ol></nav>
 </div></section>
 
 <section class="feat" id="featured" aria-labelledby="f-h"><div class="wrap">
@@ -157,7 +161,7 @@ footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
       </article></div>
 </div></section>
 <section class="sec" id="sec-2" aria-labelledby="sec-2-h"><div class="wrap">
-  <header class="sec-h"><p class="tw">§2</p><h2 id="sec-2-h">Funding decisions</h2><p>Tools for the people who fund research: finding related work, and weighing one goal against another.</p></header>
+  <header class="sec-h"><p class="tw">§2</p><h2 id="sec-2-h">Funding decisions</h2><p>Tools for the people who fund research: finding related work, weighing one goal against another, and tracking what the portfolio holds.</p></header>
   <div class="cards">
       <article class="card" id="d-matchmaker">
         <p class="tw"><span>Entry 04</span><span class="live">Live</span><span>NLP · retrieval</span></p>
@@ -176,6 +180,15 @@ footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
         <p>What does a research funder give up to gain more of something else? Set priorities for excellence, commercialisation, policy influence and regional spread, and see the trade-offs and their uncertainty.</p>
         <p class="ob"><span>Observation</span>At default priorities a re-optimised £1bn mix yields <mark>+14.7%</mark> top-10% papers and +18.7% policy influence against the historical mix; raising regional spread by 3 points costs about 535 top-10% papers.</p>
         <p class="links"><a class="btn" href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-tradeoffs">Method log ↓</a></p>
+      </article>
+      <article class="card" id="d-monitor">
+        <p class="tw"><span>Entry 06</span><span class="live">Live</span><span>LLM tagging · PPI</span></p>
+        <figure class="pic"><a href="https://ai-portfolio-monitor.streamlit.app" target="_blank" rel="noopener"><img src="assets/previews/apm-card.jpg" width="1000" height="625" loading="lazy" alt="Line chart of AI's share of projects by start year since 2006, naive count against a corrected estimate with a 95% band, above a stacked chart of AI as main focus against AI as a tool"></a></figure>
+        <h3><a href="https://ai-portfolio-monitor.streamlit.app" target="_blank" rel="noopener">AI Portfolio Monitor</a></h3>
+        <p class="meta">Gateway to Research · 133,066 project summaries · open-model tagging with a hand-labelled check</p>
+        <p>How much UK public research funding goes to AI, net zero and each growth sector? An AI tagger reads every project summary, and its accuracy and uncertainty are shown openly.</p>
+        <p class="ob"><span>Observation</span>AI's share of 2025-26 project starts is <mark>11.9%</mark> (95% CI 9.9–13.9%) once tagging errors are corrected, against about <mark>19%</mark> from a naive count.</p>
+        <p class="links"><a class="btn" href="https://ai-portfolio-monitor.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#n-monitor">Method log ↓</a></p>
       </article></div>
 </div></section>
 <section class="logs" id="logs" aria-labelledby="logs-h"><div class="wrap">
@@ -211,10 +224,16 @@ footer h2{font-size:1.2rem}footer p{margin:0 0 10px}footer b{color:var(--ink)}
     <div class="rows"><div class="row"><h4>Question</h4><div><p>If a funder wants more of one thing (excellence, commercialisation, policy influence, regional spread or lower risk), what does it give up, and how sure can it be?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research: 38,358 completed research-council grants starting 2008–2018, worth £20.0bn, with their reported spin-outs, intellectual property and policy influences. OpenAlex (CC0) paper and top-10% paper counts per grant. Grouped into 44 funding cells by council, grant type and size. Innovate UK and studentships are excluded.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Each cell's outcome rates estimated with an empirical-Bayes gamma–Poisson model, pooled within council and corrected for overdispersion.</li><li>A linear programme reallocates the budget within a chosen flexibility around each cell's historical share, maximising weighted objectives.</li><li>Frontiers by the epsilon-constraint method with 80% bands from 200 posterior draws; robustness of each cell's choice; the price of a goal in top-10% papers.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>At default priorities and ±50% flexibility on a £1bn budget: +14.7% top-10% papers (18,844 against 16,425), +9.0% spin-outs and IP, +18.7% policy influence, +1.8% regional spread and +2.4% lower risk. Raising regional spread by 3 points costs about 535 top-10% papers; a 5-point rise is out of reach at that flexibility. On a held-out test (train 2008–15, test 2016–18), predicted cell rates rank-correlate with observed rates at 0.67 for top-10% papers, 0.74 for spin-outs and IP, and 0.89 for policy influence.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Weights for five objectives, budget, flexibility per cell, an optional minimum regional share and the frontier axes; then the frontier, the allocation by cell, robustness, raw against pooled rates, and the price of each goal.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>An illustrative decision tool built on recorded outcomes, not a recommendation.</li><li>Outcome reporting differs between councils, so some cross-council differences reflect reporting rather than impact.</li><li>About 16% of grants have no lead-organisation region and are left out of regional shares.</li></ul></div></div></div>
     <p class="links"><a class="btn" href="https://portfolio-tradeoff-lab.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
   </article>
+  <article class="log" id="n-monitor">
+    <header><p class="tw">Entry 06 · method log</p><h3>AI Portfolio Monitor</h3><p class="meta">Gateway to Research · 133,066 project summaries · open-model tagging with a hand-labelled check</p></header>
+    <figure class="taped"><img src="assets/previews/apm-fig.jpg" width="1200" height="522" loading="lazy" alt="Grouped bars of precision, recall and F1 for keyword rules, the language-model labeller and the embedding classifier, beside a calibration curve below the diagonal"><figcaption><b>Fig. 6.</b> How good is the tagger? Precision, recall and F1 for AI against the hand-labelled set, and calibration of the classifier. <span class="src">Source: Gateway to Research; dashboard evaluation.</span></figcaption></figure>
+    <div class="rows"><div class="row"><h4>Question</h4><div><p>How much of the UK's public research portfolio is about AI, net zero and each Industrial Strategy growth sector, and how sure can we be when a machine does the tagging?</p></div></div><div class="row"><h4>Data</h4><div><p>UKRI Gateway to Research: 158,710 projects, of which 133,066 with a real summary of at least 30 words are kept (about 32% have no recorded £ value). The eight growth sectors follow gov.uk's Industrial Strategy definitions (OGL v3.0). A gold set of 600 projects, sampled by funder and decade, was labelled by hand against a written codebook and kept out of training.</p></div></div><div class="row"><h4>Method</h4><div><ul><li>Three taggers compared: keyword rules; an open language model (Qwen2.5-7B-Instruct) labelling 8,600 projects; and an embedding classifier (bge-small-en-v1.5 with calibrated logistic regression) trained on the model's labels and applied to every project.</li><li>Each tagger scored against the gold set, weighted back to the full portfolio, with bootstrap intervals.</li><li>Prevalence by prediction-powered inference: the classifier's count corrected with a rectifier estimated on the gold set, by decade, giving shares of projects or £ with 95% intervals; plus a look at drift in vocabulary and accuracy over time.</li></ul></div></div><div class="row"><h4>Main results</h4><div><p>AI's share of 2025-26 project starts is 11.9% (95% CI 9.9–13.9%), against about 19% from a naive classify-and-count. The best tagger reaches F1 0.73 for AI. Net zero is 9.2%. The calibration curve sits well below the diagonal: the classifier follows a language model that over-tags relative to the hand-labelled set, and the page shows this rather than hiding it.</p></div></div><div class="row"><h4>What you can explore</h4><div><p>Theme (11 options), funders, years and projects or £; then each theme over time, by funder, the growth sectors, how good each tagger is, why the correction matters, and how language and accuracy drift across decades.</p></div></div><div class="row"><h4>Caveats</h4><div><ul><li>The gold set was labelled by one coder against the codebook, not independently double-coded.</li><li>‘AI as main focus’ rests on few examples, so the £ on AI-focused projects is the weakest number on the page. Accuracy is below 0.6 F1 for creative industries, life sciences and professional services (flagged on the page).</li><li>About a third of projects have no recorded value, so £ shares cover the rest.</li></ul></div></div></div>
+    <p class="links"><a class="btn" href="https://ai-portfolio-monitor.streamlit.app" target="_blank" rel="noopener">Open the dashboard →</a><a class="more" href="#top">Back to the index ↑</a></p>
+  </article>
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div><h2>Farzad Vaziri</h2><p>Research and innovation analytics: 5 dashboards.</p></div>
+  <div><h2>Farzad Vaziri</h2><p>Research and innovation analytics: 6 dashboards.</p></div>
   <div>
     <p><b>Data.</b> UKRI Gateway to Research and UKRI's published investment tables; ONS regional accounts (Open Government Licence v3.0); OpenAlex (CC0). Beyond Papers also uses Reliance on Science (Marx and Fuegi), licensed CC BY-NC 4.0, so that dashboard is for non-commercial use. Sources and licences are listed in each dashboard.</p>
     <p><b>Please note.</b> Portfolio demo – not affiliated with UKRI. The dashboards run on a free hosting plan and can take up to 30 seconds to wake. They are not official statistics.</p>
